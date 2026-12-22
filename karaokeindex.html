@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DAWN KTV Lounge — 55 Songs</title>
+  <title> MMA Home KTV Lounge — Title & Artist Book</title>
   <style>
     :root {
       --bg: #090912;
@@ -31,240 +31,100 @@
     }
 
     .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(9, 9, 18, 0.85);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      padding: 14px 20px; border-bottom: 1px solid var(--border);
+      background: rgba(9, 9, 18, 0.85); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20;
     }
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.2rem;
-    }
-    .logo .badge {
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--cyan));
-      color: #090912;
-      font-weight: 800;
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; }
+    .badge {
+      font-size: 0.72rem; padding: 3px 8px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan)); color: #090912; font-weight: 800;
     }
 
     .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    button, input, select {
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 10px 14px;
-      font-size: 0.95rem;
-      font-family: inherit;
+    button, input, select, textarea {
+      border-radius: 12px; border: 1px solid var(--border); background: var(--card);
+      color: var(--text); padding: 10px 14px; font-size: 0.95rem; font-family: inherit;
     }
-    button {
-      cursor: pointer;
-      font-weight: 700;
-      transition: transform 0.08s ease, filter 0.15s ease;
-    }
-    button:hover { filter: brightness(1.08); }
-    button:active { transform: scale(0.97); }
-    button.neon {
-      background: linear-gradient(90deg, var(--accent), #ff6b6b);
-      border: none;
-      color: #fff;
-    }
-    button.cyan {
-      background: rgba(0, 229, 255, 0.16);
-      border-color: rgba(0, 229, 255, 0.45);
-      color: var(--cyan);
-    }
+    button { cursor: pointer; font-weight: 700; }
+    button.neon { background: linear-gradient(90deg, var(--accent), #ff6b6b); border: none; color: #fff; }
+    button.cyan { background: rgba(0, 229, 255, 0.16); border-color: rgba(0, 229, 255, 0.45); color: var(--cyan); }
 
     .layout {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 18px;
-      padding: 18px 20px;
-      max-width: 1460px;
-      margin: 0 auto;
+      display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px;
+      padding: 18px 20px; max-width: 1460px; margin: 0 auto;
     }
+    @media (max-width: 1060px) { .layout { grid-template-columns: 1fr; } }
 
-    @media (max-width: 1060px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-
-    .stage-panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    .stage-panel, .console-panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 14px;
     }
 
     .screen-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #05050a;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #05050a;
+      border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12);
     }
-
-    .screen-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
+    .screen-wrap iframe { width: 100%; height: 100%; border: 0; }
 
     .tv-ticker {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: rgba(9, 9, 18, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(8px);
-      pointer-events: none;
+      position: absolute; left: 14px; right: 14px; bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 10px 16px; border-radius: 12px; background: rgba(9, 9, 18, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16); pointer-events: none;
     }
     .ticker-now { font-weight: 800; color: var(--gold); font-size: 0.98rem; }
     .ticker-next { color: var(--cyan); font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .now-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--card);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--card);
     }
+    .now-title { font-size: 1.2rem; font-weight: 800; }
+    .now-singer { color: var(--cyan); font-size: 0.93rem; margin-top: 2px; }
 
-    .now-title { font-size: 1.25rem; font-weight: 800; }
-    .now-singer { color: var(--cyan); font-size: 0.95rem; margin-top: 2px; }
+    .remote-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+    .remote-pad button { padding: 13px 10px; }
 
-    .remote-pad {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-    @media (max-width: 600px) {
-      .remote-pad { grid-template-columns: repeat(2, 1fr); }
-    }
-    .remote-pad button { padding: 14px 10px; font-size: 1rem; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .tab-btn.active { background: linear-gradient(90deg, rgba(255, 46, 147, 0.25), rgba(0, 229, 255, 0.2)); border-color: var(--accent); }
 
-    .console-panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      min-height: 600px;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .tab-btn.active {
-      background: linear-gradient(90deg, rgba(255, 46, 147, 0.25), rgba(0, 229, 255, 0.2));
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
+    .add-box { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 12px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .filters input { flex: 1; min-width: 160px; }
 
-    .add-box {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      overflow-y: auto;
-      max-height: 500px;
-      padding-right: 2px;
-    }
-
+    .list { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: 500px; }
     .row-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--border);
     }
-    .row-card.singing {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 1px rgba(255, 209, 102, 0.35);
-    }
-
+    .row-card.singing { border-color: var(--gold); }
     .row-title { font-weight: 700; font-size: 0.98rem; }
     .row-sub { color: var(--muted); font-size: 0.82rem; margin-top: 3px; }
-    .singer-tag {
-      display: inline-block;
-      margin-left: 6px;
-      padding: 1px 8px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      background: rgba(0, 229, 255, 0.14);
-      color: var(--cyan);
+    .tag {
+      display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px;
+      font-size: 0.76rem; background: rgba(0, 229, 255, 0.14); color: var(--cyan);
     }
+    .row-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .row-btns button { padding: 7px 10px; font-size: 0.82rem; }
 
-    .row-btns { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
-    .row-btns button { padding: 8px 10px; font-size: 0.82rem; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(5, 8, 14, 0.75);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 700px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px;
+    }
+    .modal textarea { width: 100%; min-height: 220px; margin: 10px 0; font-family: monospace; font-size: 0.85rem; }
 
-    body.tv-mode .topbar,
-    body.tv-mode .console-panel,
-    body.tv-mode .now-bar,
-    body.tv-mode .remote-pad { display: none; }
+    body.tv-mode .topbar, body.tv-mode .console-panel, body.tv-mode .now-bar, body.tv-mode .remote-pad { display: none; }
     body.tv-mode .layout { grid-template-columns: 1fr; padding: 0; max-width: none; height: 100vh; }
-    body.tv-mode .stage-panel { border-radius: 0; padding: 0; height: 100%; border: none; }
-    body.tv-mode .screen-wrap { height: 100%; aspect-ratio: auto; border-radius: 0; }
-    .exit-tv-btn {
-      position: fixed; top: 14px; right: 14px; z-index: 60; display: none;
-      background: rgba(9, 9, 18, 0.75); border-color: rgba(255, 255, 255, 0.25);
-    }
+    body.tv-mode .stage-panel, body.tv-mode .screen-wrap { height: 100%; aspect-ratio: auto; border-radius: 0; padding: 0; border: none; }
+    .exit-tv-btn { position: fixed; top: 14px; right: 14px; z-index: 60; display: none; }
     body.tv-mode .exit-tv-btn { display: inline-flex; }
-
-    .empty {
-      text-align: center; color: var(--muted); padding: 36px 12px;
-      border: 1px dashed var(--border); border-radius: 14px;
-    }
   </style>
 </head>
 <body>
@@ -276,9 +136,10 @@
       <span class="badge" id="bookBadge">55 SONGS</span>
     </div>
     <div class="top-actions">
-      <button id="reloadBookBtn">↻ Reload 55 Songs</button>
-      <button class="cyan" id="tvModeBtn">📺 TV / Stage Mode</button>
-      <button id="fullscreenBtn">⛶ Fullscreen</button>
+      <button id="exportJsonBtn">⬇ Export JSON</button>
+      <button id="importJsonBtn">⬆ Import JSON</button>
+      <button id="reloadBookBtn">↻ Reset Book</button>
+      <button class="cyan" id="tvModeBtn">📺 TV Mode</button>
     </div>
   </header>
 
@@ -297,11 +158,11 @@
           <div class="now-title" id="nowTitle">သီချင်းရွေးချယ်ပါ</div>
           <div class="now-singer" id="nowSinger">Singer: —</div>
         </div>
-        <div id="queueBadge" style="color:var(--muted);font-size:0.9rem;">Queue: 0</div>
+        <div id="watchOnYtWrap"></div>
       </div>
 
       <div class="remote-pad">
-        <button id="prevBtn">⏮ Prev</button>
+        <button id="prevBtn">⏮ Restart</button>
         <button class="neon" id="togglePlayBtn">⏯ Play / Pause</button>
         <button class="cyan" id="nextBtn">⏭ Skip Song</button>
         <button id="replayBtn">🔁 Replay</button>
@@ -320,7 +181,7 @@
       </div>
 
       <div class="filters">
-        <input id="searchInput" type="text" placeholder="Song 01 / Video ID ရှာရန်..." />
+        <input id="searchInput" type="text" placeholder="သီချင်း / အဆိုတော် / ID ရှာရန်..." />
         <select id="genreFilter">
           <option value="ALL">All Genres</option>
           <option value="Karaoke">Karaoke</option>
@@ -331,12 +192,23 @@
     </aside>
   </main>
 
+  <div class="modal-backdrop" id="jsonModal">
+    <div class="modal">
+      <h3 style="margin:0;">Song Book JSON (Title + Artist ဖြည့်ပြီး Import ပြန်လုပ်ပါ)</h3>
+      <textarea id="jsonArea"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button id="closeJsonBtn">Close</button>
+        <button class="neon" id="saveJsonBtn">Apply JSON</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://www.youtube.com/iframe_api"></script>
   <script>
-    const QUEUE_KEY = "ktv_queue_55_v1";
-    const BOOK_KEY = "ktv_song_book_55_v1";
+    const QUEUE_KEY = "ktv_queue_v2";
+    const BOOK_KEY = "ktv_song_book_v2";
 
-    const DEFAULT_SONG_BOOK = [
+    const RAW_IDS = [
       "dWF9h0nN9bE", "Vziq1NdzAOE", "N9ooOviluxo", "7i17bOIO8t4", "aopZHrRtIcM",
       "hgYXgw8oIlQ", "AYsCyJdgJdM", "Bsqf7Eb_IrQ", "q-s9qC-_1us", "7-9XPblbaB4",
       "yFawKSsD1K0", "unJ96ibTXbo", "_iKG2Azx3ns", "PFR8J5ND8Hs", "GtvEcy8LfM8",
@@ -348,9 +220,13 @@
       "EWAwx4a5-OQ", "ltogP20mQnk", "p6z3SiVqCLQ", "Totc8kQMEdc", "EmlKZT2CGoc",
       "rBYTLcPl_m8", "1-_KDrpX1O4", "NyMKBsqsvg0", "pCNNa4vSjRM", "mImucEh1ptU",
       "7BUz6pqhPvk", "88W5IRP9ZIQ", "c1hcGVY_u6A", "6sUsWyJBRT4", "Na6nCQ11kbc"
-    ].map((videoId, idx) => ({
+    ];
+
+    // ကိုယ်ပိုင် သီချင်းနာမည် + အဆိုတော် ခွဲထည့်ရမယ့် Array
+    const DEFAULT_SONG_BOOK = RAW_IDS.map((videoId, idx) => ({
       id: `song_${idx + 1}`,
       title: `Song ${String(idx + 1).padStart(2, "0")}`,
+      artist: "Unknown Artist",
       videoId,
       genre: "Karaoke"
     }));
@@ -365,14 +241,16 @@
     const qCount = document.getElementById("qCount");
     const bCount = document.getElementById("bCount");
     const bookBadge = document.getElementById("bookBadge");
-    const queueBadge = document.getElementById("queueBadge");
     const nowTitle = document.getElementById("nowTitle");
     const nowSinger = document.getElementById("nowSinger");
     const tickerNow = document.getElementById("tickerNow");
     const tickerNext = document.getElementById("tickerNext");
+    const watchOnYtWrap = document.getElementById("watchOnYtWrap");
     const singerInput = document.getElementById("singerInput");
     const searchInput = document.getElementById("searchInput");
     const genreFilter = document.getElementById("genreFilter");
+    const jsonModal = document.getElementById("jsonModal");
+    const jsonArea = document.getElementById("jsonArea");
 
     function loadBook() {
       try {
@@ -381,11 +259,7 @@
       } catch {}
       return DEFAULT_SONG_BOOK.map((s) => ({ ...s }));
     }
-
-    function saveBook() {
-      localStorage.setItem(BOOK_KEY, JSON.stringify(songBook));
-    }
-
+    function saveBook() { localStorage.setItem(BOOK_KEY, JSON.stringify(songBook)); }
     function loadQueue() {
       try {
         const saved = JSON.parse(localStorage.getItem(QUEUE_KEY));
@@ -393,31 +267,31 @@
       } catch {}
       return [];
     }
-
-    function saveQueue() {
-      localStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
-    }
+    function saveQueue() { localStorage.setItem(QUEUE_KEY, JSON.stringify(queue)); }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
 
     function onYouTubeIframeAPIReady() {
+      const origin = window.location.origin && window.location.origin.startsWith("http")
+        ? window.location.origin : undefined;
+
       ytPlayer = new YT.Player("player", {
         height: "100%",
         width: "100%",
-        videoId: queue[0]?.videoId || songBook[0]?.videoId || "",
-        playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+        videoId: queue[0]?.videoId || "",
+        playerVars: { rel: 0, modestbranding: 1, playsinline: 1, enablejsapi: 1, origin },
         events: {
-          onReady: () => {
-            ytReady = true;
-            updateStageUI();
+          onReady: () => { ytReady = true; updateStageUI(); },
+          onError: (e) => {
+            if (e.data === 150 || e.data === 153) {
+              skipSong();
+            }
           },
-          onStateChange: (e) => {
-            if (e.data === YT.PlayerState.ENDED) skipSong();
-          }
+          onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) skipSong(); }
         }
       });
     }
@@ -427,11 +301,11 @@
       const item = {
         uid: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         title: song.title,
+        artist: song.artist || "Unknown Artist",
         videoId: song.videoId,
         genre: song.genre || "Karaoke",
         singer
       };
-
       if (playImmediately) {
         queue.unshift(item);
         saveQueue();
@@ -448,39 +322,27 @@
       }
     }
 
-    function renameBookSong(videoId) {
+    function editBookSong(videoId) {
       const target = songBook.find((s) => s.videoId === videoId);
       if (!target) return;
-      const nextTitle = prompt("သီချင်းနာမည်အသစ် ထည့်ပါ:", target.title);
-      if (!nextTitle || !nextTitle.trim()) return;
-      target.title = nextTitle.trim();
+      const nextTitle = prompt("သီချင်းနာမည်:", target.title);
+      if (nextTitle === null) return;
+      const nextArtist = prompt("အဆိုတော် နာမည်:", target.artist || "");
+      if (nextArtist === null) return;
+
+      target.title = nextTitle.trim() || target.title;
+      target.artist = nextArtist.trim() || "Unknown Artist";
       saveBook();
-      queue.forEach((q) => { if (q.videoId === videoId) q.title = target.title; });
-      saveQueue();
-      updateStageUI();
-      renderList();
-    }
 
-    function promoteToTop(index) {
-      if (index <= 0 || index >= queue.length) return;
-      const [item] = queue.splice(index, 1);
-      queue.unshift(item);
+      queue.forEach((q) => {
+        if (q.videoId === videoId) {
+          q.title = target.title;
+          q.artist = target.artist;
+        }
+      });
       saveQueue();
       updateStageUI();
       renderList();
-      if (ytReady && ytPlayer) ytPlayer.loadVideoById(item.videoId);
-    }
-
-    function removeFromQueue(index) {
-      const removingCurrent = index === 0;
-      queue.splice(index, 1);
-      saveQueue();
-      updateStageUI();
-      renderList();
-      if (removingCurrent) {
-        if (queue.length && ytReady && ytPlayer) ytPlayer.loadVideoById(queue[0].videoId);
-        else if (ytReady && ytPlayer?.stopVideo) ytPlayer.stopVideo();
-      }
     }
 
     function skipSong() {
@@ -497,23 +359,24 @@
       qCount.textContent = String(queue.length);
       bCount.textContent = String(songBook.length);
       bookBadge.textContent = `${songBook.length} SONGS`;
-      queueBadge.textContent = `Queue: ${queue.length}`;
 
       const current = queue[0];
       const next = queue[1];
 
       if (!current) {
         nowTitle.textContent = "Song Book မှ သီချင်းရွေးချယ်ပါ";
-        nowSinger.textContent = "Singer: —";
+        nowSinger.textContent = "Artist: — • Singer: —";
         tickerNow.textContent = "🎤 Ready to Sing";
-        tickerNext.textContent = songBook[1] ? `Next in Book: ${songBook[1].title}` : "Next: —";
+        tickerNext.textContent = "Next: —";
+        watchOnYtWrap.innerHTML = "";
         return;
       }
 
       nowTitle.textContent = current.title;
-      nowSinger.textContent = `Singer: ${current.singer} • ${current.videoId}`;
-      tickerNow.textContent = `🎤 Now Singing: ${current.title} (${current.singer})`;
-      tickerNext.textContent = next ? `Next: ${next.title} — ${next.singer}` : "Next: End of Queue";
+      nowSinger.textContent = `Artist: ${current.artist} • Singer: ${current.singer}`;
+      tickerNow.textContent = `🎤 ${current.title} — ${current.artist} (${current.singer})`;
+      tickerNext.textContent = next ? `Next: ${next.title} — ${next.artist} (${next.singer})` : "Next: —";
+      watchOnYtWrap.innerHTML = `<a href="https://youtu.be/${current.videoId}" target="_blank" rel="noopener" style="color:var(--cyan);font-size:0.88rem;text-decoration:none;">YouTube မှာ ဖွင့်ရန် ↗</a>`;
     }
 
     function renderList() {
@@ -524,51 +387,39 @@
         const items = queue
           .map((item, idx) => ({ item, idx }))
           .filter(({ item }) => {
-            const okText = !q || item.title.toLowerCase().includes(q) || item.singer.toLowerCase().includes(q) || item.videoId.toLowerCase().includes(q);
+            const okText = !q || item.title.toLowerCase().includes(q) || (item.artist || "").toLowerCase().includes(q) || item.singer.toLowerCase().includes(q);
             const okGenre = genre === "ALL" || item.genre === genre;
             return okText && okGenre;
           });
 
-        if (!items.length) {
-          listContainer.innerHTML = `<div class="empty">Queue ထဲ သီချင်းမရှိပါ။ Song Book မှ ထည့်ပါ။</div>`;
-          return;
-        }
-
-        listContainer.innerHTML = items.map(({ item, idx }) => `
-          <div class="row-card ${idx === 0 ? "singing" : ""}">
-            <div>
-              <div class="row-title">
-                ${idx === 0 ? "🎤 " : `${idx + 1}. `}${escapeHtml(item.title)}
-                <span class="singer-tag">${escapeHtml(item.singer)}</span>
+        listContainer.innerHTML = items.length
+          ? items.map(({ item, idx }) => `
+              <div class="row-card ${idx === 0 ? "singing" : ""}">
+                <div>
+                  <div class="row-title">${idx === 0 ? "🎤 " : `${idx + 1}. `}${escapeHtml(item.title)} <span class="tag">${escapeHtml(item.singer)}</span></div>
+                  <div class="row-sub">${escapeHtml(item.artist)} • ${escapeHtml(item.videoId)}</div>
+                </div>
+                <div class="row-btns">
+                  <button onclick="removeFromQueue(${idx})">✕</button>
+                </div>
               </div>
-              <div class="row-sub">${escapeHtml(item.videoId)} ${idx === 0 ? "• Singing Now" : "• Waiting"}</div>
-            </div>
-            <div class="row-btns">
-              ${idx > 0 ? `<button class="cyan" onclick="promoteToTop(${idx})">Sing Now</button>` : ""}
-              <button onclick="removeFromQueue(${idx})">✕</button>
-            </div>
-          </div>
-        `).join("");
+            `).join("")
+          : `<div style="text-align:center;color:var(--muted);padding:24px;">Queue ထဲ သီချင်းမရှိပါ။</div>`;
       } else {
         const items = songBook.filter((s) => {
-          const okText = !q || s.title.toLowerCase().includes(q) || s.videoId.toLowerCase().includes(q);
+          const okText = !q || s.title.toLowerCase().includes(q) || (s.artist || "").toLowerCase().includes(q) || s.videoId.toLowerCase().includes(q);
           const okGenre = genre === "ALL" || s.genre === genre;
           return okText && okGenre;
         });
-
-        if (!items.length) {
-          listContainer.innerHTML = `<div class="empty">ကိုက်ညီတဲ့ သီချင်းမတွေ့ပါ။</div>`;
-          return;
-        }
 
         listContainer.innerHTML = items.map((s) => `
           <div class="row-card">
             <div>
               <div class="row-title">${escapeHtml(s.title)}</div>
-              <div class="row-sub">${escapeHtml(s.videoId)}</div>
+              <div class="row-sub">${escapeHtml(s.artist)} • ${escapeHtml(s.videoId)}</div>
             </div>
             <div class="row-btns">
-              <button onclick="renameBookSong('${s.videoId}')">Rename</button>
+              <button onclick="editBookSong('${s.videoId}')">Edit</button>
               <button class="cyan" onclick="enqueueBookById('${s.videoId}', false)">+ Queue</button>
               <button class="neon" onclick="enqueueBookById('${s.videoId}', true)">Play</button>
             </div>
@@ -581,19 +432,51 @@
       const song = songBook.find((s) => s.videoId === videoId);
       if (song) enqueueSong(song, playNow);
     };
+    window.removeFromQueue = (idx) => {
+      const wasFirst = idx === 0;
+      queue.splice(idx, 1);
+      saveQueue();
+      updateStageUI();
+      renderList();
+      if (wasFirst) {
+        if (queue[0] && ytReady && ytPlayer) ytPlayer.loadVideoById(queue[0].videoId);
+        else if (ytReady && ytPlayer?.stopVideo) ytPlayer.stopVideo();
+      }
+    };
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      jsonArea.value = JSON.stringify(songBook, null, 2);
+      jsonModal.classList.add("open");
+    });
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+      jsonArea.value = JSON.stringify(songBook, null, 2);
+      jsonModal.classList.add("open");
+    });
+    document.getElementById("closeJsonBtn").addEventListener("click", () => jsonModal.classList.remove("open"));
+    document.getElementById("saveJsonBtn").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(jsonArea.value);
+        if (!Array.isArray(parsed)) return alert("JSON Array ဖြစ်ရပါမည်။");
+        songBook = parsed.map((item, i) => ({
+          id: item.id || `song_${i + 1}`,
+          title: item.title || `Song ${i + 1}`,
+          artist: item.artist || "Unknown Artist",
+          videoId: item.videoId,
+          genre: item.genre || "Karaoke"
+        })).filter((x) => x.videoId);
+        saveBook();
+        updateStageUI();
+        renderList();
+        jsonModal.classList.remove("open");
+      } catch {
+        alert("JSON format မမှန်ပါ။");
+      }
+    });
 
     document.getElementById("addAllBookBtn").addEventListener("click", () => {
       const singer = (singerInput.value || "").trim() || "Guest";
       const wasEmpty = queue.length === 0;
-      songBook.forEach((s, i) => {
-        queue.push({
-          uid: `bulk_${Date.now()}_${i}`,
-          title: s.title,
-          videoId: s.videoId,
-          genre: s.genre,
-          singer
-        });
-      });
+      songBook.forEach((s, i) => queue.push({ uid: `b_${Date.now()}_${i}`, ...s, singer }));
       saveQueue();
       updateStageUI();
       renderList();
@@ -613,7 +496,6 @@
       document.getElementById("tabBookBtn").classList.remove("active");
       renderList();
     });
-
     document.getElementById("tabBookBtn").addEventListener("click", () => {
       activeTab = "book";
       document.getElementById("tabBookBtn").classList.add("active");
@@ -622,30 +504,16 @@
     });
 
     document.getElementById("nextBtn").addEventListener("click", skipSong);
-    document.getElementById("prevBtn").addEventListener("click", () => {
-      if (ytReady && ytPlayer?.seekTo) ytPlayer.seekTo(0, true);
-    });
-    document.getElementById("replayBtn").addEventListener("click", () => {
-      if (ytReady && ytPlayer?.seekTo) {
-        ytPlayer.seekTo(0, true);
-        ytPlayer.playVideo();
-      }
-    });
+    document.getElementById("prevBtn").addEventListener("click", () => ytPlayer?.seekTo?.(0, true));
+    document.getElementById("replayBtn").addEventListener("click", () => { ytPlayer?.seekTo?.(0, true); ytPlayer?.playVideo?.(); });
     document.getElementById("togglePlayBtn").addEventListener("click", () => {
       if (!ytReady || !ytPlayer) return;
-      const state = ytPlayer.getPlayerState();
-      if (state === YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
+      if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
       else ytPlayer.playVideo();
     });
 
     document.getElementById("tvModeBtn").addEventListener("click", () => document.body.classList.add("tv-mode"));
     document.getElementById("exitTvBtn").addEventListener("click", () => document.body.classList.remove("tv-mode"));
-    document.getElementById("fullscreenBtn").addEventListener("click", () => {
-      const el = document.querySelector(".screen-wrap");
-      if (!document.fullscreenElement) el?.requestFullscreen?.().catch(() => {});
-      else document.exitFullscreen?.().catch(() => {});
-    });
-
     searchInput.addEventListener("input", renderList);
     genreFilter.addEventListener("change", renderList);
 
